@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Gastos" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#13213C</item>
+        <item name="android:windowBackground">#FFF6EC</item>
+    </style>
+</resources>

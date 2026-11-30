@@ -1,0 +1,101 @@
+﻿codigo_participante,sexo,edad,facultad,ingreso_mensual_cat,ingreso_mensual,frecuencia_ingreso,dia_ingreso,gad7_inicial,conocimiento_fin,comportamiento_fin,semanas_registro
+E001,M,23,"Ingeniería de Minas, Geología y Civil",300-600,478,semanal,0,6,5,17,8
+E002,M,24,Ingeniería Química y Metalurgia,601-900,800,semanal,6,6,6,22,8
+E003,F,24,"Ciencias Económicas, Administrativas y Contables",>900,913,mensual,0,5,5,29,8
+E004,M,24,Ciencias de la Salud,<300,220,semanal,2,4,3,37,8
+E005,F,24,Ciencias Agrarias,601-900,744,quincenal,1,2,4,27,8
+E006,F,23,Derecho y Ciencias Políticas,601-900,782,semanal,2,3,5,26,8
+E007,M,23,Ciencias de la Educación,<300,263,quincenal,4,7,3,23,8
+E008,F,22,Derecho y Ciencias Políticas,300-600,421,mensual,2,5,3,27,8
+E009,F,20,Ciencias de la Salud,>900,1026,quincenal,6,5,3,24,4
+E010,F,22,"Ingeniería de Minas, Geología y Civil",601-900,643,semanal,0,3,4,32,8
+E011,M,23,Ciencias de la Educación,300-600,494,semanal,5,3,4,39,8
+E012,M,25,Ciencias de la Salud,>900,1121,quincenal,4,11,2,22,8
+E013,F,21,Ciencias Sociales,300-600,400,quincenal,6,15,1,25,7
+E014,F,18,"Ingeniería de Minas, Geología y Civil",<300,251,quincenal,1,8,4,12,8
+E015,M,21,Ciencias Sociales,601-900,714,semanal,6,4,3,28,8
+E016,F,22,Derecho y Ciencias Políticas,<300,246,quincenal,5,6,3,33,8
+E017,F,26,Ciencias de la Educación,601-900,693,quincenal,6,5,4,28,8
+E018,F,25,Ciencias de la Educación,<300,242,quincenal,0,5,3,31,8
+E019,F,18,Ciencias de la Salud,300-600,478,quincenal,4,4,5,27,8
+E020,M,20,Ciencias Sociales,601-900,812,quincenal,4,8,4,31,8
+E021,F,21,"Ingeniería de Minas, Geología y Civil",>900,1141,mensual,4,5,3,19,8
+E022,F,19,Ciencias de la Educación,300-600,457,mensual,0,17,3,24,8
+E023,F,19,Derecho y Ciencias Políticas,300-600,479,mensual,5,10,2,29,8
+E024,M,18,Ciencias de la Salud,300-600,468,mensual,4,0,2,25,8
+E025,F,19,"Ciencias Económicas, Administrativas y Contables",<300,277,mensual,2,9,4,28,8
+E026,M,24,"Ingeniería de Minas, Geología y Civil",300-600,468,semanal,3,3,4,27,8
+E027,F,20,"Ingeniería de Minas, Geología y Civil",>900,876,mensual,4,6,5,26,8
+E028,F,20,Ingeniería Química y Metalurgia,601-900,700,semanal,4,9,3,16,8
+E029,F,21,Ciencias Sociales,300-600,494,quincenal,4,1,3,21,8
+E030,M,22,Ciencias Agrarias,601-900,721,mensual,4,3,3,21,8
+E031,F,21,Ciencias Sociales,>900,1080,quincenal,0,7,5,30,8
+E032,M,21,Ciencias Sociales,<300,226,quincenal,4,2,4,31,8
+E033,M,24,Ciencias Sociales,601-900,804,quincenal,1,3,3,25,8
+E034,F,19,Derecho y Ciencias Políticas,300-600,384,mensual,0,2,6,18,8
+E035,M,23,Ciencias Agrarias,601-900,657,semanal,0,10,4,31,8
+E036,F,20,Ciencias Sociales,300-600,392,mensual,5,6,4,34,8
+E037,M,23,Ciencias de la Educación,300-600,390,semanal,2,10,5,31,8
+E038,M,20,Ciencias Agrarias,300-600,461,mensual,1,7,3,21,8
+E039,F,24,Ciencias de la Salud,>900,936,semanal,1,10,1,21,8
+E040,F,24,Ciencias Agrarias,300-600,477,semanal,2,5,4,32,8
+E041,F,26,Ciencias de la Educación,<300,242,semanal,1,20,3,20,8
+E042,F,18,Ciencias de la Educación,300-600,395,semanal,5,7,2,18,8
+E043,M,24,Ingeniería Química y Metalurgia,<300,249,semanal,3,3,2,32,4
+E044,F,19,"Ciencias Económicas, Administrativas y Contables",>900,867,semanal,1,13,2,24,8
+E045,M,26,Ingeniería Química y Metalurgia,601-900,808,semanal,5,9,2,23,8
+E046,M,18,Ciencias Sociales,300-600,407,quincenal,5,10,2,23,8
+E047,F,21,Ciencias de la Educación,300-600,469,mensual,3,4,3,18,8
+E048,F,26,Ingeniería Química y Metalurgia,601-900,669,quincenal,0,4,6,19,8
+E049,M,18,"Ingeniería de Minas, Geología y Civil",300-600,497,semanal,3,5,5,38,8
+E050,F,26,Ingeniería Química y Metalurgia,>900,958,mensual,6,6,1,21,8
+E051,M,18,Ingeniería Química y Metalurgia,<300,224,mensual,3,9,4,20,6
+E052,F,21,"Ingeniería de Minas, Geología y Civil",>900,932,semanal,4,8,2,22,8
+E053,F,21,Ciencias de la Educación,601-900,771,quincenal,3,5,3,21,8
+E054,F,20,"Ciencias Económicas, Administrativas y Contables",601-900,772,semanal,3,8,3,31,8
+E055,F,22,"Ciencias Económicas, Administrativas y Contables",300-600,422,mensual,3,20,3,22,8
+E056,M,19,Ciencias de la Salud,300-600,499,semanal,0,8,1,32,8
+E057,M,26,Ciencias Sociales,300-600,411,semanal,1,21,2,32,4
+E058,F,19,Ciencias de la Salud,601-900,638,semanal,0,3,5,29,8
+E059,M,20,"Ciencias Económicas, Administrativas y Contables",601-900,832,mensual,6,10,4,22,8
+E060,F,19,Ciencias de la Educación,601-900,667,mensual,5,4,4,22,8
+E061,M,23,Derecho y Ciencias Políticas,<300,271,semanal,6,4,4,38,5
+E062,F,19,Ciencias de la Educación,>900,958,quincenal,3,16,3,24,8
+E063,M,21,"Ciencias Económicas, Administrativas y Contables",<300,245,quincenal,0,21,1,26,8
+E064,M,21,"Ciencias Económicas, Administrativas y Contables",300-600,444,quincenal,4,8,3,23,8
+E065,F,25,Ciencias de la Salud,601-900,736,mensual,1,3,2,22,8
+E066,M,25,Ciencias Agrarias,300-600,484,mensual,2,16,5,35,8
+E067,M,21,"Ingeniería de Minas, Geología y Civil",300-600,391,mensual,6,4,2,19,7
+E068,M,23,Ingeniería Química y Metalurgia,601-900,719,semanal,5,2,4,17,8
+E069,F,20,Ingeniería Química y Metalurgia,300-600,439,quincenal,1,3,4,28,8
+E070,F,24,"Ingeniería de Minas, Geología y Civil",601-900,716,quincenal,6,9,5,26,8
+E071,M,26,Ciencias de la Salud,300-600,450,mensual,2,3,2,28,8
+E072,F,20,Ingeniería Química y Metalurgia,300-600,473,quincenal,1,6,2,23,8
+E073,M,26,Ciencias Sociales,300-600,415,quincenal,6,8,1,25,7
+E074,F,25,"Ingeniería de Minas, Geología y Civil",601-900,845,mensual,2,13,4,29,8
+E075,F,21,Ingeniería Química y Metalurgia,<300,216,quincenal,4,3,3,33,8
+E076,F,19,Ciencias Sociales,300-600,403,quincenal,6,9,5,28,8
+E077,M,23,Ingeniería Química y Metalurgia,>900,991,mensual,2,4,2,18,3
+E078,M,25,Ciencias de la Salud,300-600,483,quincenal,5,3,5,31,2
+E079,M,25,Derecho y Ciencias Políticas,>900,955,semanal,4,2,5,26,8
+E080,F,21,Derecho y Ciencias Políticas,300-600,459,semanal,1,4,5,40,8
+E081,M,26,"Ciencias Económicas, Administrativas y Contables",300-600,486,mensual,2,8,6,30,8
+E082,M,21,Ciencias Agrarias,601-900,780,mensual,3,0,1,21,8
+E083,F,19,Derecho y Ciencias Políticas,300-600,459,mensual,6,1,5,26,8
+E084,M,20,Derecho y Ciencias Políticas,300-600,445,semanal,6,6,4,30,8
+E085,M,22,Ciencias de la Salud,601-900,647,quincenal,3,3,2,23,8
+E086,F,23,Ciencias de la Salud,300-600,404,mensual,3,10,6,33,8
+E087,F,25,Ciencias de la Educación,<300,276,semanal,0,4,3,25,8
+E088,F,21,Ingeniería Química y Metalurgia,300-600,446,quincenal,0,10,5,27,8
+E089,F,23,"Ciencias Económicas, Administrativas y Contables",<300,274,semanal,3,2,4,32,8
+E090,M,18,Derecho y Ciencias Políticas,300-600,484,semanal,4,2,5,33,3
+E091,F,21,Ciencias de la Educación,601-900,820,quincenal,6,2,3,27,8
+E092,M,20,Ciencias Agrarias,300-600,459,semanal,1,1,4,27,8
+E093,F,26,Ciencias Agrarias,300-600,511,semanal,6,10,3,38,8
+E094,M,18,Ciencias de la Educación,300-600,406,mensual,1,12,3,28,5
+E095,M,20,Ciencias de la Educación,<300,244,semanal,3,10,4,27,8
+E096,M,22,Derecho y Ciencias Políticas,<300,213,quincenal,6,4,4,36,8
+E097,F,26,Ingeniería Química y Metalurgia,300-600,509,semanal,4,14,3,31,8
+E098,F,19,Derecho y Ciencias Políticas,300-600,483,mensual,0,5,3,35,8
+E099,F,20,Derecho y Ciencias Políticas,300-600,495,mensual,4,16,2,23,5
+E100,M,24,"Ingeniería de Minas, Geología y Civil",<300,224,mensual,3,6,4,28,8
