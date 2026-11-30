@@ -44,7 +44,7 @@ object Sincronizacion {
             }
             "Sincronizados: ${pendientes.size} gastos y ${ingresos.size} ingresos."
         } catch (e: Exception) {
-            "No se pudo sincronizar (${e.message}). Se intentará de nuevo más tarde."
+            "No se pudo sincronizar. Revisa tu conexión a internet; se intentará de nuevo más tarde. (${e.message})"
         }
     }
 

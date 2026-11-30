@@ -55,8 +55,16 @@ data class Gasto(
 }
 
 /** Momento en que el estudiante recibió dinero (para calcular dias_desde_ingreso). */
-data class Ingreso(val id: String = UUID.randomUUID().toString(), val codigoParticipante: String, val fecha: String, val sincronizado: Boolean = false) {
-    fun toJson(): JSONObject = JSONObject().put("id", id).put("codigo_participante", codigoParticipante).put("fecha", fecha)
+data class Ingreso(
+    val id: String = UUID.randomUUID().toString(),
+    val codigoParticipante: String,
+    val fecha: String,
+    val monto: Double,
+    val fuente: String,             // Familia | Trabajo | Beca | Otro
+    val sincronizado: Boolean = false,
+) {
+    fun toJson(): JSONObject = JSONObject().put("id", id).put("codigo_participante", codigoParticipante)
+        .put("fecha", fecha).put("monto", monto).put("fuente", fuente)
 }
 
 fun ahora(): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
@@ -101,7 +109,10 @@ class Almacen(ctx: Context) {
         val arr = JSONArray(prefs.getString("ingresos", "[]"))
         return (0 until arr.length()).map {
             val o = arr.getJSONObject(it)
-            Ingreso(o.getString("id"), o.getString("codigo_participante"), o.getString("fecha"), o.optBoolean("sincronizado", false))
+            Ingreso(
+                id = o.getString("id"), codigoParticipante = o.getString("codigo_participante"), fecha = o.getString("fecha"),
+                monto = o.optDouble("monto", 0.0), fuente = o.optString("fuente", "Otro"), sincronizado = o.optBoolean("sincronizado", false),
+            )
         }
     }
 

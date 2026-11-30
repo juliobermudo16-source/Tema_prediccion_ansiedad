@@ -9,6 +9,7 @@ Una app Android (APK) que sirve como **instrumento de recolección de datos** de
 2. La app lee con **OCR (Google ML Kit)** el monto, la fecha y hora y el comercio.
 3. El estudiante elige la categoría del gasto y marca con un toque su **nivel de ansiedad (0 a 4)** y si compró **para sentirse mejor**.
 4. Los registros se guardan en el teléfono y se envían al servidor (Supabase / PostgreSQL).
+5. «Registrar dinero que recibí» anota los ingresos (monto y fuente), para calcular los días desde que el estudiante recibe dinero.
 
 La app **no da alertas ni consejos**: solo registra (diseño no experimental). Recordatorio diario a las 21:00.
 
@@ -19,12 +20,12 @@ La app **no da alertas ni consejos**: solo registra (diseño no experimental). R
 
 Cada vez que se sube un cambio a `main`, **GitHub Actions** compila una APK nueva (pestaña *Actions*).
 
-## Servidor (opcional)
-Sin servidor, la app funciona guardando todo en el teléfono y exportando un CSV.
-Para enviar los datos a la nube:
-1. Crea un proyecto en Supabase y ejecuta `supabase/esquema.sql`.
-2. En GitHub: *Settings → Secrets and variables → Actions*, crea `SUPABASE_URL` y `SUPABASE_ANON_KEY`.
-3. Vuelve a ejecutar el workflow *Compilar APK*.
+## Servidor
+Los registros se envían a **Supabase** (PostgreSQL), proyecto `gastos-ansiedad-unsch` (São Paulo).
+- Tablas: `gastos` e `ingresos` (`supabase/esquema.sql`).
+- Seguridad: la app usa la clave pública *anon* y las políticas RLS **solo permiten insertar**; nadie puede leer los datos desde la app.
+- La app sincroniza sola al abrirse, al guardar y cada noche; también con el botón «Sincronizar».
+- Los datos se ven en el panel de Supabase → *Table Editor*.
 
 ## Análisis
 `analisis/` contiene la simulación del plan de análisis con **datos simulados** (no son resultados de la tesis):

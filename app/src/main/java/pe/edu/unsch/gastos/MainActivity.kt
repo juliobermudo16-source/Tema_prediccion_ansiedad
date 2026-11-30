@@ -143,7 +143,12 @@ fun App(imagenCompartida: MutableState<Uri?>) {
                 almacen.agregar(g); version++; pantalla = "inicio"
             }, onCancelar = { pantalla = "inicio" })
         }
-        else -> Inicio(almacen, codigo, version, onNuevo = { uri -> imagen = uri; pantalla = "nuevo" }, onCambio = { version++ })
+        "ingreso" -> {
+            BackHandler { pantalla = "inicio" }
+            NuevoIngreso(codigo, onGuardar = { i -> almacen.agregarIngreso(i); version++; pantalla = "inicio" }, onCancelar = { pantalla = "inicio" })
+        }
+        else -> Inicio(almacen, codigo, version, onNuevo = { uri -> imagen = uri; pantalla = "nuevo" },
+            onIngreso = { pantalla = "ingreso" }, onCambio = { version++ })
     }
 }
 
@@ -173,7 +178,7 @@ fun PantallaInicio(onListo: (String) -> Unit) {
 }
 
 @Composable
-fun Inicio(almacen: Almacen, codigo: String, version: Int, onNuevo: (Uri?) -> Unit, onCambio: () -> Unit) {
+fun Inicio(almacen: Almacen, codigo: String, version: Int, onNuevo: (Uri?) -> Unit, onIngreso: () -> Unit, onCambio: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var mensaje by remember { mutableStateOf("") }
@@ -181,6 +186,12 @@ fun Inicio(almacen: Almacen, codigo: String, version: Int, onNuevo: (Uri?) -> Un
     val ingresos = remember(version) { almacen.ingresos() }
     val pendientes = gastos.count { !it.sincronizado } + ingresos.count { !it.sincronizado }
     val elegir = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> if (uri != null) onNuevo(uri) }
+    LaunchedEffect(version) {
+        if (pendientes > 0) {
+            val r = withContext(Dispatchers.IO) { Sincronizacion.subir(almacen) }
+            if (r.startsWith("Sincronizados")) { mensaje = r; onCambio() }
+        }
+    }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -197,9 +208,8 @@ fun Inicio(almacen: Almacen, codigo: String, version: Int, onNuevo: (Uri?) -> Un
         }
         Text("También puedes ir a Yape o Plin, tocar «Compartir» en la constancia y elegir esta app.", color = Gris, fontSize = 13.sp)
         OutlinedButton(onClick = { onNuevo(null) }, modifier = Modifier.fillMaxWidth()) { Text("Registrar a mano") }
-        OutlinedButton(onClick = {
-            almacen.agregarIngreso(Ingreso(codigoParticipante = codigo, fecha = ahora())); onCambio(); mensaje = "Anotado: recibiste dinero hoy."
-        }, modifier = Modifier.fillMaxWidth()) { Text("Recibí dinero hoy") }
+        OutlinedButton(onClick = onIngreso, modifier = Modifier.fillMaxWidth()) { Text("Registrar dinero que recibí") }
+        Text("No es un gasto: sirve para saber cuántos días pasan desde que recibes dinero hasta que gastas.", color = Gris, fontSize = 13.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(onClick = {
                 scope.launch {
@@ -211,8 +221,25 @@ fun Inicio(almacen: Almacen, codigo: String, version: Int, onNuevo: (Uri?) -> Un
             OutlinedButton(onClick = { exportarCsv(ctx, gastos) }, modifier = Modifier.weight(1f)) { Text("Exportar CSV") }
         }
         if (mensaje.isNotBlank()) Text(mensaje, color = Verde, fontWeight = FontWeight.SemiBold)
-        Text("Últimos gastos", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Azul)
-        if (gastos.isEmpty()) Text("Aún no registras gastos.", color = Gris)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(10.dp).background(Verde, CircleShape)); Text("  enviado al servidor    ", fontSize = 12.sp, color = Gris)
+            Box(Modifier.size(10.dp).background(Amarillo, CircleShape)); Text("  pendiente", fontSize = 12.sp, color = Gris)
+        }
+        Text("Últimos movimientos", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Azul)
+        if (gastos.isEmpty() && ingresos.isEmpty()) Text("Aún no registras gastos.", color = Gris)
+        ingresos.takeLast(5).reversed().forEach { i ->
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFE6F4F1)), modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Dinero recibido · ${i.fuente}", fontWeight = FontWeight.SemiBold)
+                        Text(i.fecha, fontSize = 12.sp, color = Gris)
+                    }
+                    Text(String.format(Locale.US, "+ S/ %.2f", i.monto), fontWeight = FontWeight.Bold, color = Verde)
+                    Spacer(Modifier.size(8.dp))
+                    Box(Modifier.size(10.dp).background(if (i.sincronizado) Verde else Amarillo, CircleShape))
+                }
+            }
+        }
         gastos.takeLast(30).reversed().forEach { g ->
             val nombre = CATEGORIAS.firstOrNull { it.first == g.categoria }?.second ?: g.categoria
             Card(colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth()) {
@@ -332,6 +359,30 @@ fun NuevoGasto(imagen: Uri?, codigo: String, onGuardar: (Gasto) -> Unit, onCance
         ) { Text("Guardar", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
         OutlinedButton(onClick = onCancelar, modifier = Modifier.fillMaxWidth()) { Text("Cancelar") }
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+fun NuevoIngreso(codigo: String, onGuardar: (Ingreso) -> Unit, onCancelar: () -> Unit) {
+    var monto by remember { mutableStateOf("") }
+    var fecha by remember { mutableStateOf(ahora()) }
+    var fuente by remember { mutableStateOf<String?>(null) }
+    val valido = (monto.replace(',', '.').toDoubleOrNull() ?: 0.0) > 0 && fuente != null
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("Dinero que recibí", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Azul)
+        Text("Registra el dinero que te dan o que ganas (por ejemplo, lo que te envía tu familia cada semana). No es un gasto.", color = Gris)
+        OutlinedTextField(monto, { monto = it }, label = { Text("Monto recibido (S/)") }, singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(fecha, { fecha = it }, label = { Text("Fecha y hora (aaaa-mm-dd hh:mm)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        Text("¿De dónde viene?", fontWeight = FontWeight.SemiBold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("Familia", "Trabajo", "Beca", "Otro").forEach { f -> FilterChip(selected = fuente == f, onClick = { fuente = f }, label = { Text(f) }) }
+        }
+        Button(
+            onClick = { onGuardar(Ingreso(codigoParticipante = codigo, fecha = fecha.trim(), monto = monto.replace(',', '.').toDouble(), fuente = fuente!!)) },
+            enabled = valido, modifier = Modifier.fillMaxWidth().height(54.dp), colors = ButtonDefaults.buttonColors(containerColor = Verde),
+        ) { Text("Guardar ingreso", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
+        OutlinedButton(onClick = onCancelar, modifier = Modifier.fillMaxWidth()) { Text("Cancelar") }
     }
 }
 

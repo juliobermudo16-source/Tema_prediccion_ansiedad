@@ -20,6 +20,8 @@ create table if not exists public.ingresos (
   id uuid primary key,
   codigo_participante text not null,
   fecha text not null,
+  monto numeric(10,2),
+  fuente text,
   recibido_en timestamptz default now()
 );
 

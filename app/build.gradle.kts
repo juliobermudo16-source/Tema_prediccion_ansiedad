@@ -3,8 +3,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val supabaseUrl: String = System.getenv("SUPABASE_URL") ?: ""
-val supabaseKey: String = System.getenv("SUPABASE_ANON_KEY") ?: ""
+// Servidor Supabase del proyecto «gastos-ansiedad-unsch». La clave anon es pública por diseño:
+// las políticas RLS solo permiten INSERTAR (ver supabase/esquema.sql).
+val supabaseUrl: String = System.getenv("SUPABASE_URL")?.takeIf { it.isNotBlank() } ?: "https://jzeoaxbnespuowvynjlv.supabase.co"
+val supabaseKey: String = System.getenv("SUPABASE_ANON_KEY")?.takeIf { it.isNotBlank() }
+    ?: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZW9heGJuZXNwdW93dnluamx2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNDA1MTUsImV4cCI6MjExMTYxNjUxNX0.vuZHq0V4vgLY-IW-P0i8yGvvnyzLNqt20BH5mXbcyCw"
 
 android {
     namespace = "pe.edu.unsch.gastos"
@@ -14,8 +17,8 @@ android {
         applicationId = "pe.edu.unsch.gastos"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1-piloto"
+        versionCode = 2
+        versionName = "0.2-piloto"
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_KEY", "\"$supabaseKey\"")
     }
