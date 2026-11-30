@@ -16,6 +16,7 @@ import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
 import org.json.JSONArray
+import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Calendar
@@ -34,12 +35,12 @@ object Sincronizacion {
         return try {
             if (pendientes.isNotEmpty()) {
                 val arr = JSONArray(); pendientes.forEach { arr.put(it.toJson()) }
-                enviar("gastos", arr)
+                enviar("registrar_gastos", arr)
                 almacen.marcarSincronizados(pendientes.map { it.id }.toSet())
             }
             if (ingresos.isNotEmpty()) {
                 val arr = JSONArray(); ingresos.forEach { arr.put(it.toJson()) }
-                enviar("ingresos", arr)
+                enviar("registrar_ingresos", arr)
                 almacen.marcarIngresosSincronizados(ingresos.map { it.id }.toSet())
             }
             "Sincronizados: ${pendientes.size} gastos y ${ingresos.size} ingresos."
@@ -48,8 +49,10 @@ object Sincronizacion {
         }
     }
 
-    private fun enviar(tabla: String, cuerpo: JSONArray) {
-        val url = URL("${BuildConfig.SUPABASE_URL.trimEnd('/')}/rest/v1/$tabla?on_conflict=id")
+    /** Llama a la función del servidor, que inserta los registros y omite los que ya existen. */
+    private fun enviar(funcion: String, datos: JSONArray) {
+        val cuerpo = JSONObject().put("datos", datos)
+        val url = URL("${BuildConfig.SUPABASE_URL.trimEnd('/')}/rest/v1/rpc/$funcion")
         val con = url.openConnection() as HttpURLConnection
         try {
             con.requestMethod = "POST"
@@ -59,8 +62,7 @@ object Sincronizacion {
             con.setRequestProperty("apikey", BuildConfig.SUPABASE_KEY)
             con.setRequestProperty("Authorization", "Bearer ${BuildConfig.SUPABASE_KEY}")
             con.setRequestProperty("Content-Type", "application/json")
-            con.setRequestProperty("Prefer", "resolution=ignore-duplicates,return=minimal")
-            con.outputStream.use { it.write(cuerpo.toString().toByteArray(Charsets.UTF_8)) }
+                        con.outputStream.use { it.write(cuerpo.toString().toByteArray(Charsets.UTF_8)) }
             val codigo = con.responseCode
             if (codigo !in 200..299) {
                 val error = con.errorStream?.bufferedReader()?.readText() ?: ""
