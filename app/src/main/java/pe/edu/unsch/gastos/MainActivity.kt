@@ -166,12 +166,16 @@ fun PantallaInicio(onListo: (String) -> Unit) {
                 "Tus datos se identifican con un código y se tratan según la Ley N.° 29733. Puedes retirarte cuando quieras.",
             lineHeight = 22.sp,
         )
-        OutlinedTextField(value = c, onValueChange = { c = it }, label = { Text("Código de participante (ej. E001)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        val codigoValido = Regex("^[EP][0-9]{3}$").matches(c.trim().uppercase())
+        OutlinedTextField(value = c, onValueChange = { c = it }, label = { Text("Código de participante (ej. E001)") }, singleLine = true,
+            isError = c.isNotBlank() && !codigoValido, modifier = Modifier.fillMaxWidth())
+        Text("Usa el código anónimo que te dio el investigador (E001…E999; P001…P999 en el piloto). No escribas tu DNI ni tu código universitario.",
+            color = Gris, fontSize = 13.sp)
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { acepto = !acepto }) {
             Checkbox(checked = acepto, onCheckedChange = { acepto = it })
             Text("Firmé el consentimiento informado y acepto participar.")
         }
-        Button(onClick = { onListo(c) }, enabled = acepto && c.isNotBlank(), modifier = Modifier.fillMaxWidth().height(52.dp)) {
+        Button(onClick = { onListo(c) }, enabled = acepto && codigoValido, modifier = Modifier.fillMaxWidth().height(52.dp)) {
             Text("Comenzar", fontSize = 17.sp)
         }
     }

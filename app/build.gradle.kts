@@ -17,8 +17,8 @@ android {
         applicationId = "pe.edu.unsch.gastos"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.2-piloto"
+        versionCode = 3
+        versionName = "0.3-piloto"
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_KEY", "\"$supabaseKey\"")
     }
